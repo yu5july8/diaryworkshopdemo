@@ -151,3 +151,34 @@ footer { color: var(--muted); padding-bottom: 1.25rem; }
   .print-page .art { max-height: 110mm; break-inside: avoid; }
   .print-page h2, .print-page h3 { break-after: avoid; }
 }
+
+#zine-submission {
+  max-width: 42rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--lavender);
+}
+
+#zine-submission label { margin-top: 0; }
+
+#zine-file {
+  display: block;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--white);
+}
+
+#zine-file[aria-invalid="true"] { border-color: #8b2332; }
+
+#zine-submission-feedback {
+  min-height: 1.6em;
+  color: var(--ink);
+  font-weight: 680;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 42rem) {
+  #zine-submission button[type="submit"] { width: 100%; }
+}
