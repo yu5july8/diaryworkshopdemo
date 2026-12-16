@@ -233,3 +233,44 @@ printButton.addEventListener("click", async () => {
 });
 
 document.querySelector("#maker").hidden = false;
+
+const submissionForm = document.querySelector("#zine-submission");
+
+if (submissionForm) {
+  const fileInput = submissionForm.querySelector("#zine-file");
+  const submitButton = submissionForm.querySelector('button[type="submit"]');
+  const feedback = document.createElement("p");
+  feedback.id = "zine-submission-feedback";
+  feedback.setAttribute("role", "status");
+  submitButton.before(feedback);
+  fileInput.setAttribute("aria-describedby", "zine-file-help " + feedback.id);
+
+  function showFileStatus() {
+    const file = fileInput.files[0];
+    const error = file && fileInput.validationMessage;
+    fileInput.setAttribute("aria-invalid", error ? "true" : "false");
+    feedback.textContent = error || (file ? "Ready to submit: " + file.name : "");
+  }
+
+  fileInput.addEventListener("change", showFileStatus);
+  fileInput.addEventListener("invalid", () => {
+    fileInput.setAttribute("aria-invalid", "true");
+    feedback.textContent = fileInput.files.length
+      ? fileInput.validationMessage
+      : "Choose a PDF or image before submitting.";
+  });
+
+  submissionForm.addEventListener("submit", event => {
+    if (submitButton.disabled) {
+      event.preventDefault();
+      return;
+    }
+    submitButton.disabled = true;
+    feedback.textContent = "Submitting your zine…";
+  });
+
+  window.addEventListener("pageshow", () => {
+    submitButton.disabled = false;
+    showFileStatus();
+  });
+}
