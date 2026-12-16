@@ -1,1 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a zine | Co-design workshop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <nav aria-label="Workshop navigation">
+      <a href="#paper">Paper instructions</a>
+      <a href="#digital">Digital zine maker</a>
+    </nav>
+  </header>
 
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="workshop">Co-design workshop</p>
+      <h1 id="page-title">Make a zine</h1>
+      <p>A zine (say “zeen”) is a small booklet you make yourself. In this workshop, you’ll use yours to show an idea, a story, or something you’d change.</p>
+      <div class="actions">
+        <a class="button" href="#digital">Make a digital zine</a>
+        <a class="button secondary" href="#paper">Make a paper zine</a>
+      </div>
+    </section>
+
+    <section id="paper" class="panel paper" aria-labelledby="paper-title">
+      <h2 id="paper-title">Make it on paper</h2>
+      <p class="intro">If you received a workshop kit, use the paper and supplies inside. A sheet of paper and a pen or pencil work too. Markers, stickers, and collage materials are optional.</p>
+      <ol>
+        <li><strong>Fold one sheet in half.</strong> Line up the short edges, then press the fold. Hold the folded paper like a book, with the fold on the left. You can also use four loose sheets in order if folding is tricky.</li>
+        <li><strong>Make the front cover.</strong> Give your zine a title. Add a picture or symbol if you like.</li>
+        <li><strong>Fill the two inside pages.</strong> On the left, show an idea or a situation. On the right, show what you would keep, change, or try.</li>
+        <li><strong>Finish the back cover.</strong> Leave a tip, question, or message for someone who reads your zine. A blank page is fine too.</li>
+      </ol>
+      <p>Use words, drawings, or both. You can make up a situation, skip a prompt, or take a break.</p>
+    </section>
+
+    <section id="digital" class="panel" aria-labelledby="digital-title">
+      <h2 id="digital-title">Make it on a tablet or computer</h2>
+      <p class="intro">Type directly into the pages below. To include a drawing, make it in a drawing app or draw on paper and take a photo. Add it as a PNG, JPEG, or WebP file up to 8 MB and describe what it shows. You can skip any page or use a made-up example.</p>
+      <p class="intro">Your work stays in this tab until you save a copy. This page sends no drafts or images to the workshop team. Save an editable draft before you close or reload the tab.</p>
+
+      <noscript><p>Turn on JavaScript to use the digital zine maker. The paper instructions above are also available.</p></noscript>
+      <div id="maker" hidden>
+        <div id="edit-pages" class="grid"></div>
+        <div class="tools actions" aria-label="Zine actions">
+          <button type="button" class="button" id="show-preview">Preview zine</button>
+          <button type="button" class="button secondary" id="save-draft">Save editable draft</button>
+          <button type="button" class="button secondary" id="open-draft">Open saved draft</button>
+          <button type="button" class="button secondary" id="print-zine">Print / save as PDF</button>
+          <input type="file" id="draft-file" accept=".json,application/json" aria-label="Choose a saved zine draft" hidden>
+        </div>
+        <p class="guide">To keep editing later, save the draft file to Files on your tablet or to your computer. To make a finished copy, use your device’s print or PDF options.</p>
+        <p id="status" class="status" role="status"></p>
+        <div id="preview" hidden>
+          <h3 id="preview-title" tabindex="-1">Your zine preview</h3>
+          <div class="grid" id="preview-pages"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>If you decide to share your zine, follow the directions from your workshop facilitator. You can use a made-up name or leave your name off.</p>
+  </footer>
+
+  <div id="print-copy"></div>
+
+  <template id="editor-page">
+    <section class="card editor-card">
+      <h3></h3>
+      <p class="guide prompt"></p>
+      <label class="text-label"></label>
+      <div class="text-control"></div>
+      <label class="image-label">Add a drawing or photo (optional)</label>
+      <input class="image-input" type="file" accept="image/png,image/jpeg,image/webp">
+      <p class="guide image-name" hidden></p>
+      <div class="guide image-status" role="status"></div>
+      <button type="button" class="button secondary remove-image" hidden>Remove image</button>
+      <label class="description-label">Describe your image (optional)</label>
+      <input class="description" type="text" maxlength="300">
+    </section>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
