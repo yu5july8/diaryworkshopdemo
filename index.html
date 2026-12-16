@@ -13,8 +13,10 @@
     <nav aria-label="Workshop navigation">
       <a href="#paper">Paper instructions</a>
       <a href="#digital">Digital zine maker</a>
+      <a href="#submit-zine">Submit your zine</a>
     </nav>
   </header>
+  
 
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
@@ -42,11 +44,12 @@
     <section id="digital" class="panel" aria-labelledby="digital-title">
       <h2 id="digital-title">Make it on a tablet or computer</h2>
       <p class="intro">Type directly into the pages below. To include a drawing, make it in a drawing app or draw on paper and take a photo. Add it as a PNG, JPEG, or WebP file up to 8 MB and describe what it shows. You can skip any page or use a made-up example.</p>
-      <p class="intro">Your work stays in this tab until you save a copy. This page sends no drafts or images to the workshop team. Save an editable draft before you close or reload the tab.</p>
+      <p class="intro">The editor keeps your work in this tab until you save a copy. Save an editable draft before you close or reload the tab.</p>
 
       <noscript>
         <p>Turn on JavaScript to use the digital zine maker. The paper instructions above are also available.</p>
       </noscript>
+
       <div id="maker" hidden>
         <div id="edit-pages" class="grid"></div>
         <div class="tools actions" aria-label="Zine actions">
@@ -64,10 +67,27 @@
         </div>
       </div>
     </section>
+
+    <section id="submit-zine" class="panel" aria-labelledby="submit-title">
+      <h2 id="submit-title">Submit your zine</h2>
+      <p class="intro">For a digital zine, choose <strong>Print / save as PDF</strong> and save the PDF to your device. For a paper zine, take a photo or scan it. If you have several pages to share, combine them into one PDF.</p>
+
+      <form id="zine-submission" action="https://formsubmit.co/yiwamoto@gmu.edu"
+            method="post" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="New co-design workshop zine">
+        <label for="zine-file">Choose your zine file (required)</label>
+        <input id="zine-file" type="file" name="attachment"
+               accept="application/pdf,.pdf,image/*"
+               aria-describedby="zine-file-help" required>
+        <p id="zine-file-help" class="guide">Choose one PDF or image, up to 10 MB. You can leave your name off the zine and the filename.</p>
+        <p class="guide">When you submit, FormSubmit sends the selected file to the workshop facilitator by email.</p>
+        <button type="submit" class="button">Submit zine</button>
+      </form>
+    </section>
   </main>
 
   <footer>
-    <p>If you decide to share your zine, follow the directions from your workshop facilitator. You can use a made-up name or leave your name off.</p>
+    <p>If you have questions about sharing your zine, ask your workshop facilitator.</p>
   </footer>
 
   <div id="print-copy"></div>
@@ -88,6 +108,29 @@
     </section>
   </template>
 
+  <script>
+    (() => {
+      const fileInput = document.querySelector("#zine-file");
+      const maxBytes = 10_000_000;
+
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+        fileInput.setCustomValidity("");
+        if (!file) return;
+
+        const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+        const isImage = file.type.startsWith("image/") ||
+          (!file.type && /\.(jpe?g|png|gif|webp|heic|heif|avif|bmp|tiff?|svg|ico)$/i.test(file.name));
+
+        if (!(isPdf || isImage)) {
+          fileInput.setCustomValidity("Choose a PDF or image file.");
+        } else if (file.size > maxBytes) {
+          fileInput.setCustomValidity("Choose a file that is 10 MB or smaller.");
+        }
+        fileInput.reportValidity();
+      });
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
